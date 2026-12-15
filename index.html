@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фэлвалд — Мир настольной игры</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0c0d0e;
+  --panel: #151719;
+  --panel2: #1c1e20;
+  --gold: #bd995b;
+  --text: #e9e3d7;
+  --muted: #92918a;
+  --border: #33302a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Manrope, sans-serif;
+}
+
+button, input, textarea, select { font: inherit; }
+
+header {
+  height: 76px;
+  background: #101112;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: Cinzel, serif;
+  font-size: 25px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.header-right { display: flex; gap: 12px; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 10px 17px;
+  border-radius: 4px;
+  transition: .2s;
+}
+
+button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.admin-btn {
+  background: #302719;
+  border-color: #6d5632;
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 410px;
+  padding: 85px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(8,9,10,.97), rgba(8,9,10,.58)),
+    url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font: 700 clamp(42px, 8vw, 85px) Cinzel, serif;
+  color: #d1ad70;
+  letter-spacing: 9px;
+  margin: 0;
+}
+
+.hero p {
+  color: #c4bdae;
+  max-width: 580px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.gold-btn {
+  background: #a78043;
+  color: #100f0d;
+  border-color: #a78043;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  min-height: 650px;
+}
+
+.sidebar {
+  padding: 30px 17px;
+  background: #101112;
+  border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+  font: 13px Cinzel, serif;
+  color: var(--gold);
+  letter-spacing: 2px;
+  padding-left: 12px;
+  margin: 0 0 20px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  padding: 13px 12px;
+  color: #aaa69e;
+  margin-bottom: 4px;
+}
+
+.nav-btn.active, .nav-btn:hover {
+  background: #201e19;
+  border-left-color: var(--gold);
+  color: var(--gold);
+}
+
+main { padding: 40px 5%; min-width: 0; }
+
+.section-title {
+  font: 600 29px Cinzel, serif;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 23px;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: #80643d;
+  transform: translateY(-3px);
+}
+
+.card-tag {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font: 600 19px Cinzel, serif;
+  margin: 13px 0;
+}
+
+.card p {
+  color: #aaa69e;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.card-date {
+  color: #77736b;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  margin-bottom: 23px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.search:focus { border-color: var(--gold); }
+
+footer {
+  border-top: 1px solid var(--border);
+  background: #101112;
+  text-align: center;
+  padding: 30px;
+  color: #77736b;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000c;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+  background: #17191a;
+  border: 1px solid #715b39;
+  padding: 28px;
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 5px;
+}
+
+.modal-content h2 {
+  font: 22px Cinzel, serif;
+  color: var(--gold);
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  background: #0d0e0f;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 4px;
+}
+
+.modal-content textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+@media(max-width:750px) {
+  header { padding: 0 4%; }
+  .logo { font-size: 19px; letter-spacing: 3px; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    gap: 5px;
+  }
+  .sidebar h3 { display: none; }
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+    margin: 0;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-btn.active { border-bottom-color: var(--gold); }
+  main { padding: 30px 5%; }
+  .hero { min-height: 340px; padding: 60px 6%; }
+  .header-right button { padding: 8px; font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ФЭЛВАЛД</div>
+  <div class="header-right">
+    <button onclick="showPage('news')">Новости</button>
+    <button class="admin-btn" onclick="openAdmin()">⚙ Админ</button>
+  </div>
+</header>
+
+<section class="hero">
+  <small>МИР НАСТОЛЬНОЙ ИГРЫ</small>
+  <h1>ФЭЛВАЛД</h1>
+  <p>
+    Добро пожаловать в Фэлвалд — мир приключений,
+    тайн и древних легенд. Изучай его историю,
+    открывай новые земли и следи за развитием игры.
+  </p>
+  <div class="hero-actions">
+    <button class="gold-btn" onclick="showPage('wiki')">Исследовать мир</button>
+    <button onclick="showPage('rules')">Правила игры</button>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <h3>НАВИГАЦИЯ</h3>
+      <div id="navigation"></div>
+    </div>
+  </aside>
+
+  <main id="content"></main>
+</div>
+
+<footer>
+  <div class="logo">ФЭЛВАЛД</div>
+  © 2026 Фэлвалд. Все права защищены.<br>
+  Официальный портал настольной игры.
+</footer>
+
+<div class="modal" id="adminModal">
+  <div class="modal-content">
+    <h2>Панель администратора</h2>
+    <p style="color:#999;font-size:13px">
+      Публикация материалов на сайте.
+    </p>
+
+    <select id="postType">
+      <option value="news">Новость</option>
+      <option value="patches">Патч</option>
+      <option value="wiki">Статья википедии</option>
+      <option value="rules">Правила</option>
+      <option value="characters">Персонаж</option>
+      <option value="items">Предмет</option>
+      <option value="maps">Карта</option>
+      <option value="gallery">Галерея</option>
+      <option value="faq">Вопрос FAQ</option>
+    </select>
+
+    <input id="postTitle" placeholder="Название публикации">
+    <textarea id="postText" placeholder="Текст публикации..."></textarea>
+
+    <div class="modal-actions">
+      <button class="gold-btn" onclick="publishPost()">Опубликовать</button>
+      <button onclick="closeAdmin()">Закрыть</button>
+    </div>
+    <p id="adminMessage" style="color:#bd995b;font-size:12px"></p>
+  </div>
+</div>
+
+<script>
+const pages = {
+  home: {
+    title: "Добро пожаловать в Фэлвалд",
+    desc: "Официальный портал настольной игры. Здесь ты найдёшь всё о мире, правилах и обновлениях.",
+    type: "home"
+  },
+  news: {
+    title: "Новости",
+    desc: "Последние события, объявления и новости разработки.",
+    type: "news"
+  },
+  patches: {
+    title: "Обновления и патчи",
+    desc: "История изменений, баланс и исправления игры.",
+    type: "patches"
+  },
+  wiki: {
+    title: "Википедия Фэлвалда",
+    desc: "Энциклопедия игрового мира и его истории.",
+    type: "wiki"
+  },
+  rules: {
+    title: "Правила игры",
+    desc: "Всё необходимое для начала игры и освоения механик.",
+    type: "rules"
+  },
+  gallery: {
+    title: "Галерея",
+    desc: "Иллюстрации, концепты и изображения мира.",
+    type: "gallery"
+  },
+  characters: {
+    title: "Персонажи",
+    desc: "Герои, союзники и другие обитатели Фэлвалда.",
+    type: "characters"
+  },
+  items: {
+    title: "Предметы",
+    desc: "Артефакты, экипировка и сокровища.",
+    type: "items"
+  },
+  maps: {
+    title: "Карты",
+    desc: "Земли, регионы и локации игрового мира.",
+    type: "maps"
+  },
+  faq: {
+    title: "Частые вопросы",
+    desc: "Ответы на вопросы игроков.",
+    type: "faq"
+  }
+};
+
+const navItems = [
+  ["home","Главная"],
+  ["news","Новости"],
+  ["patches","Патчи"],
+  ["wiki","Википедия"],
+  ["rules","Правила"],
+  ["gallery","Галерея"],
+  ["characters","Персонажи"],
+  ["items","Предметы"],
+  ["maps","Карты"],
+  ["faq","Частые вопросы"]
+];
+
+let currentPage = "home";
+
+let posts = JSON.parse(
+  localStorage.getItem("felwaldPosts") || "[]"
+);
+
+const examples = [
+  {
+    type:"news",
+    title:"Начало истории Фэлвалда",
+    text:"Добро пожаловать на официальный портал нашей настольной игры. Здесь будут появляться новости о развитии проекта.",
+    date:"Старт проекта"
+  },
+  {
+    type:"patches",
+    title:"Первое обновление",
+    text:"Здесь будет публиковаться информация об изменениях правил, баланса и игровых механик.",
+    date:"Пример патча"
+  },
+  {
+    type:"wiki",
+    title:"Мир Фэлвалда",
+    text:"Энциклопедия мира постепенно пополнится историей, народами, регионами и легендами.",
+    date:"Энциклопедия"
+  }
+];
+
+function renderNavigation() {
+  document.getElementById("navigation").innerHTML =
+    navItems.map(([id,label]) => `
+      <button class="nav-btn ${currentPage===id?"active":""}"
+        onclick="showPage('${id}')">${label}</button>
+    `).join("");
+}
+
+function showPage(id) {
+  currentPage = id;
+  renderNavigation();
+  renderContent();
+  window.scrollTo({top:400,behavior:"smooth"});
+}
+
+function renderContent() {
+  const page = pages[currentPage];
+  const content = document.getElementById("content");
+
+  const allPosts = [...examples,...posts];
+  const items = allPosts.filter(p=>p.type===page.type);
+
+  content.innerHTML = `
+    <h2 class="section-title">${page.title}</h2>
+    <p class="section-desc">${page.desc}</p>
+    <input class="search" id="searchInput"
+      placeholder="Поиск по разделу..."
+      oninput="filterPosts()">
+    <div class="cards" id="cards">
+      ${items.length ? items.map((p,i)=>`
+        <article class="card">
+          <span class="card-tag">${page.title}</span>
+          <h3>${escapeHTML(p.title)}</h3>
+          <p>${escapeHTML(p.text)}</p>
+          <div class="card-date">${escapeHTML(p.date || "Материал Фэлвалда")}</div>
+        </article>
+      `).join("") : `
+        <div class="empty">
+          Пока здесь нет публикаций.<br>
+          Новые материалы скоро появятся.
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function filterPosts() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  const cards = document.querySelectorAll("#cards .card");
+
+  cards.forEach(card=>{
+    card.style.display =
+      card.innerText.toLowerCase().includes(query) ? "" : "none";
+  });
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function openAdmin() {
+  document.getElementById("adminModal").classList.add("open");
+}
+
+function closeAdmin() {
+  document.getElementById("adminModal").classList.remove("open");
+}
+
+function publishPost() {
+  const type = document.getElementById("postType").value;
+  const title = document.getElementById("postTitle").value.trim();
+  const text = document.getElementById("postText").value.trim();
+
+  if (!title || !text) {
+    document.getElementById("adminMessage").innerText =
+      "Заполни название и текст публикации.";
+    return;
+  }
+
+  posts.unshift({
+    type,
+    title,
+    text,
+    date: new Date().toLocaleDateString("ru-RU")
+  });
+
+  localStorage.setItem("felwaldPosts",JSON.stringify(posts));
+
+  document.getElementById("postTitle").value = "";
+  document.getElementById("postText").value = "";
+  document.getElementById("adminMessage").innerText =
+    "Материал опубликован!";
+
+  if (currentPage===type) renderContent();
+}
+
+renderNavigation();
+renderContent();
+</script>
+
+</body>
+</html>
